@@ -26,7 +26,7 @@ export default function UserComp({ user }: UserCompProps) {
 						<div>
 							<span className="block font-bold">{user.name}</span>
 							<span className="block text-sm text-muted-foreground">
-								{user.email} · {user.city}
+								{user.email} {user.city ? `· ${user.city}` : ""}
 							</span>
 						</div>
 					</div>
