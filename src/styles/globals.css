@@ -1,3 +1,4 @@
+/** biome-ignore-all lint/correctness/noUnknownTypeSelector: <explanation> */
 @import "tailwindcss";
 @import "tw-animate-css";
 
@@ -18,7 +19,7 @@
 	--muted-foreground: oklch(0.1884 0.0128 248.5103);
 	--accent: oklch(0.9392 0.0166 250.8453);
 	--accent-foreground: oklch(0.6723 0.1606 244.9955);
-	--destructive: oklch(0.6188 0.2376 25.7658);
+	--destructive: oklch(0.5915 0.202 21.24);
 	--destructive-foreground: oklch(1 0 0);
 	--border: oklch(0.9317 0.0118 231.6594);
 	--input: oklch(0.9809 0.0025 228.7836);
@@ -74,7 +75,7 @@
 	--muted-foreground: oklch(0.5637 0.0078 247.9662);
 	--accent: oklch(0.1928 0.0331 242.5459);
 	--accent-foreground: oklch(0.6692 0.1607 245.011);
-	--destructive: oklch(0.6188 0.2376 25.7658);
+	--destructive: oklch(0.5915 0.202 21.24);
 	--destructive-foreground: oklch(1 0 0);
 	--border: oklch(0.2674 0.0047 248.0045);
 	--input: oklch(0.302 0.0288 244.8244);
@@ -168,5 +169,29 @@
 	}
 	body {
 		@apply bg-background text-foreground;
+	}
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation: none;
+	mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+	z-index: 1;
+}
+
+::view-transition-new(root) {
+	z-index: 2;
+	animation: open-from-center 0.6s ease-in-out forwards;
+}
+
+@keyframes open-from-center {
+	from {
+		clip-path: polygon(50% 0, 50% 0, 50% 100%, 50% 100%);
+	}
+	to {
+		clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
 	}
 }
