@@ -1,7 +1,7 @@
 import z from "zod";
 
 const AddressSchema = z.object({
-	city: z.string().min(2, "Nome deve ter pelo menos 2 caracteres."),
+	city: z.string(),
 });
 
 export const formUserSchema = z.object({
