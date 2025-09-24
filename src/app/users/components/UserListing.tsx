@@ -3,8 +3,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { AlertCircle, Plus } from "lucide-react";
 import Link from "next/link";
-import {  useQueryState } from "nuqs";
-import { useMemo, } from "react";
+import { useQueryState } from "nuqs";
+import { useMemo } from "react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -14,8 +14,11 @@ import UserComp from "./User";
 import UserFilter from "./UserFilter";
 
 export default function UserListing() {
-	const [searchTerm, setSearchTerm] = useQueryState("");
-	
+	const [searchTerm, setSearchTerm] = useQueryState("search", {
+		defaultValue: "",
+		clearOnDefault: true,
+	});
+
 	const {
 		data: users,
 		isLoading,
@@ -28,21 +31,21 @@ export default function UserListing() {
 	const filteredUsers = useMemo(() => {
 		if (!users) return [];
 		if (!searchTerm) return users;
-		
+
 		return users.filter((user) =>
-			user.name.toLowerCase().includes(searchTerm.toLowerCase())
+			user.name.toLowerCase().includes(searchTerm.toLowerCase()),
 		);
 	}, [users, searchTerm]);
 
 	const handleSearch = (name: string) => {
-		setSearchTerm(name);
+		void setSearchTerm(name);
 	};
 
 	return (
 		<>
 			<div className="flex md:items-center justify-between mb-4 flex-col md:flex-row gap-4">
 				<UserFilter onSearch={handleSearch} />
-				<Button variant="outline" className="rounded-full max-w-sm" asChild>
+				<Button variant="outline" className="rounded-full md:max-w-sm" asChild>
 					<Link href="/users/new">
 						Adicionar usuário <Plus className="size-4" />
 					</Link>

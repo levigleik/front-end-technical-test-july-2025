@@ -85,13 +85,13 @@ export default function UserFilter({ onSearch }: UserFilterProps) {
 			<Form {...form}>
 				<form
 					onSubmit={form.handleSubmit(onSubmit)}
-					className="flex w-full max-w-sm items-center gap-2 justify-between"
+					className="flex w-full md:max-w-sm items-center gap-2 md:justify-between"
 				>
 					<FormField
 						control={form.control}
 						name="name"
 						render={({ field }) => (
-							<FormItem>
+							<FormItem className='w-full'>
 								<FormControl>
 									<Input placeholder="Filtrar usuários..." {...field} />
 								</FormControl>
