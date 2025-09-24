@@ -1,6 +1,8 @@
-import { Mail, MapPin, Pencil, User } from "lucide-react";
+import { Edit, Mail, MapPin, Pencil, Trash2, User } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { getFirstLetterFromName } from "@/lib/utils";
 import UserDelete from "./UserDelete";
 
 interface UserCompProps {
@@ -14,31 +16,36 @@ interface UserCompProps {
 
 export default function UserComp({ user }: UserCompProps) {
 	return (
-		<div className="bg-card border border-card rounded-lg p-4 hover:shadow-md transition-shadow">
-			<div className="flex md:items-center justify-between md:flex-row flex-col gap-4">
-				<div className="flex-1 gap-y-4 flex flex-col">
-					<span className="flex gap-2 items-center">
-						<User className="size-4" />
-						{user.name}
-					</span>
-					<span className="flex gap-2 items-center">
-						<Mail className="size-4" />
-						{user.email}
-					</span>
-					<span className="flex gap-2 items-center">
-						<MapPin className="size-4" />
-						{user.city}
-					</span>
+		<Card className="bg-card border-2 shadow-lg hover:shadow-xl transition-shadow">
+			<CardContent>
+				<div className="flex md:items-center justify-between md:flex-row flex-col gap-4">
+					<div className="flex items-center gap-4">
+						<div className="size-10 flex items-center justify-center rounded-full bg-primary/10 text-primary font-bold shrink-0">
+							{getFirstLetterFromName(user.name)}
+						</div>
+						<div>
+							<span className="block font-bold">{user.name}</span>
+							<span className="block text-sm text-muted-foreground">
+								{user.email} · {user.city}
+							</span>
+						</div>
+					</div>
+					<div className="flex justify-end gap-3 mt-4">
+						<Button
+							size="sm"
+							variant="outline"
+							className="flex items-center gap-1"
+							asChild
+						>
+							<Link href={`/users/${user.id}`}>
+								<Edit />
+								Editar
+							</Link>
+						</Button>
+						<UserDelete id={user.id} />
+					</div>
 				</div>
-				<div className="flex items-center gap-x-2">
-					<Button asChild size="icon" variant="outline">
-						<Link href={`/users/${user.id}`}>
-							<Pencil />
-						</Link>
-					</Button>
-					<UserDelete id={user.id} />
-				</div>
-			</div>
-		</div>
+			</CardContent>
+		</Card>
 	);
 }

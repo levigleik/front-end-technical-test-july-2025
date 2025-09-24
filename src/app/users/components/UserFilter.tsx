@@ -1,7 +1,7 @@
 "use client";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Filter, History } from "lucide-react";
+import { Filter, History, Search } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { toast } from "sonner";
@@ -24,6 +24,12 @@ import {
 	FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import {
+	Tooltip,
+	TooltipContent,
+	TooltipProvider,
+	TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { resetModifications } from "../[id]/functions";
 import { SearchUserSchema } from "../schema";
 
@@ -41,7 +47,7 @@ export default function UserFilter({ onSearch }: UserFilterProps) {
 	});
 
 	const [modalOpen, setModalOpen] = useState(false);
-	
+
 	// Observa mudanças no campo de busca
 	const nameValue = useWatch({
 		control: form.control,
@@ -91,33 +97,42 @@ export default function UserFilter({ onSearch }: UserFilterProps) {
 						control={form.control}
 						name="name"
 						render={({ field }) => (
-							<FormItem className='w-full'>
+							<FormItem className="w-full">
 								<FormControl>
-									<Input placeholder="Filtrar usuários..." {...field} />
+									<Input
+										placeholder="Filtrar usuários..."
+										{...field}
+										endIcon={Search}
+									/>
 								</FormControl>
 								<FormMessage />
 							</FormItem>
 						)}
 					/>
-					<Button
-						type="submit"
-						variant="outline"
-						size="icon"
-						className="rounded-full"
-					>
-						<Filter className="size-4" />
-					</Button>
-					<Dialog open={modalOpen} onOpenChange={handleOpenChange}>
-						<DialogTrigger asChild>
-							<Button
-								type="button"
-								variant="outline"
-								size="icon"
-								className="rounded-full"
+					<TooltipProvider>
+						<Tooltip>
+							<TooltipTrigger asChild>
+								<Button
+									type="button"
+									variant="outline"
+									size="icon"
+									className="rounded-full"
+									onClick={() => handleOpenChange()}
+								>
+									<History className="size-4" />
+								</Button>
+							</TooltipTrigger>
+							<TooltipContent
+								className="bg-card text-card-foreground"
+								arrow
+								arrowClassName="bg-card text-card-foreground fill-card"
 							>
-								<History className="size-4" />
-							</Button>
-						</DialogTrigger>
+								Invalidar modificações
+							</TooltipContent>
+						</Tooltip>
+					</TooltipProvider>
+
+					<Dialog open={modalOpen} onOpenChange={handleOpenChange}>
 						<DialogContent>
 							<DialogHeader>
 								<DialogTitle>Invalidar modificações</DialogTitle>
@@ -130,7 +145,7 @@ export default function UserFilter({ onSearch }: UserFilterProps) {
 								<Button
 									type="button"
 									variant="outline"
-									onClick={handleOpenChange}
+									onClick={() => handleOpenChange()}
 								>
 									Cancelar
 								</Button>

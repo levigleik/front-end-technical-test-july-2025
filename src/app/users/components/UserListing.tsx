@@ -1,6 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
+import { motion } from "framer-motion";
 import { AlertCircle, Plus } from "lucide-react";
 import Link from "next/link";
 import { useQueryState } from "nuqs";
@@ -90,16 +91,23 @@ export default function UserListing() {
 						</AlertDescription>
 					</Alert>
 				)}
-				{filteredUsers.map((user) => (
-					<UserComp
+				{filteredUsers.map((user, index) => (
+					<motion.div
 						key={user.id}
-						user={{
-							id: user.id,
-							name: user.name,
-							email: user.email,
-							city: user.address.city,
-						}}
-					/>
+						initial={{ opacity: 0, y: 20 }}
+						animate={{ opacity: 1, y: 0 }}
+						transition={{ delay: index * 0.1 }}
+					>
+						<UserComp
+							key={user.id}
+							user={{
+								id: user.id,
+								name: user.name,
+								email: user.email,
+								city: user.address.city,
+							}}
+						/>
+					</motion.div>
 				))}
 			</div>
 		</>

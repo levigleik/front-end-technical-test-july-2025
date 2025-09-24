@@ -1,4 +1,8 @@
 "use client";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { Trash, Trash2 } from "lucide-react";
+import { useState } from "react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
 	Dialog,
@@ -9,10 +13,6 @@ import {
 	DialogTitle,
 	DialogTrigger,
 } from "@/components/ui/dialog";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Trash } from "lucide-react";
-import { useState } from "react";
-import { toast } from "sonner";
 import { deleteUser } from "../[id]/functions";
 
 export default function UserDelete({ id }: { id: number }) {
@@ -39,11 +39,11 @@ export default function UserDelete({ id }: { id: number }) {
 		<Dialog open={modalOpen} onOpenChange={handleOpenChange}>
 			<DialogTrigger asChild>
 				<Button
-					size="icon"
-					variant="outline"
-					className="border-red-500 text-red-500 hover:bg-red-100 hover:text-red-600"
+					size="sm"
+					variant="destructive"
+					className="flex items-center gap-1"
 				>
-					<Trash />
+					<Trash2 className="h-4 w-4" /> Excluir
 				</Button>
 			</DialogTrigger>
 			<DialogContent>
