@@ -10,7 +10,7 @@ interface UserCompProps {
 		id: number;
 		name: string;
 		email: string;
-		city: string;
+		city?: string;
 	}; // deixei apenas o que é necessário para o componente, princípio de SOLID
 }
 

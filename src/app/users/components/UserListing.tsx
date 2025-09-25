@@ -104,7 +104,7 @@ export default function UserListing() {
 								id: user.id,
 								name: user.name,
 								email: user.email,
-								city: user.address.city,
+								city: user.address?.city,
 							}}
 						/>
 					</motion.div>
