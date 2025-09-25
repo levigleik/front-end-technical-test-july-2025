@@ -31,7 +31,7 @@ export function UsersByWebsite({ chartData }: ChartProps) {
 		<Card className="flex flex-col">
 			<CardHeader className="items-center pb-0">
 				<CardTitle>Domínios de Website dos Usuários</CardTitle>
-				<CardDescription>Proporção de usuários por TLD</CardDescription>
+				<CardDescription>Proporção de usuários por domínio</CardDescription>
 			</CardHeader>
 			<CardContent className="flex-1 pb-0">
 				<ChartContainer

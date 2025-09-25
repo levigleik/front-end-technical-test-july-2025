@@ -1,5 +1,4 @@
 import type { ChartConfig } from "@/components/ui/chart";
-import { getCountryByLatLng } from "@/lib/functions.api";
 import type { UserApiProps } from "@/types/users";
 
 interface UsersByCompanyProps {
@@ -87,48 +86,6 @@ export function convertUsersByCity(users?: UserApiProps[]) {
 		users: cityCounts[city],
 	}));
 }
-
-// export async function convertUsersByCountry(users?: UserApiProps[]) {
-// 	if (!users) return [];
-// 	const countryCounts: Record<string, number> = {};
-// 	const fillNamesByCountry: Record<string, string> = {};
-// 	const usersWithCountry = await Promise.all(
-// 		users.map(async (user) => {
-// 			if (!user.address) return;
-// 			const {
-// 				geo: { lat, lng },
-// 			} = user.address;
-// 			let countryName = "";
-// 			let countryCode = "";
-// 			if (lat && lng) {
-// 				const data = await getCountryByLatLng(lat, lng);
-// 				countryName = data.countryName;
-// 				countryCode = data.countryCode;
-// 			}
-// 			return {
-// 				...user,
-// 				address: { ...user.address, countryName, countryCode },
-// 			};
-// 		}),
-// 	);
-// 	usersWithCountry.forEach((user) => {
-// 		const countryName = user?.address?.countryName;
-// 		const countryCode = user?.address?.countryCode;
-// 		if (!countryName) return;
-// 		if (!countryCode) return;
-// 		fillNamesByCountry[countryCode] = `var(--color-${countryCode})`;
-// 		if (countryCounts[countryCode]) {
-// 			countryCounts[countryCode] += 1;
-// 		} else {
-// 			countryCounts[countryCode] = 1;
-// 		}
-// 	});
-// 	return Object.keys(countryCounts).map((country) => ({
-// 		country,
-// 		users: countryCounts[country],
-// 		fill: fillNamesByCountry[country],
-// 	}));
-// }
 
 export function getUsersByWebsiteChartConfig(
 	chartData?: { domain: string; users: number; fill: string }[],
